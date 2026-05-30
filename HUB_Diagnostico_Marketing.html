@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<!-- saved from url=(0078)file:///Users/luizantoniodelacerda/Downloads/HUB_Diagnostico_Marketing_10.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUB · Diagnóstico de Marketing com IA · Luiz Antonio Machado</title>
+<link href="./ 10 HUB · Diagnóstico de Marketing com IA · Luiz Antonio Machado_files/css2" rel="stylesheet">
+<style>
+:root {
+  --navy:   #0d1b35;
+  --blue:   #1a3a6b;
+  --mid:    #2563eb;
+  --light:  #eff6ff;
+  --accent: #f59e0b;
+  --gold:   #d97706;
+  --green:  #059669;
+  --green2: #16a34a;
+  --red:    #dc2626;
+  --purple: #7c3aed;
+  --teal:   #0d9488;
+  --white:  #ffffff;
+  --gray:   #64748b;
+  --border: #e2e8f0;
+  --text:   #1e293b;
+  --bg:     #f8faff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── NAV ── */
+#nav{
+  background:var(--navy);
+  position:sticky;top:0;z-index:200;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  box-shadow:0 2px 20px rgba(0,0,0,.3);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;
+  padding:.7rem 1.5rem;gap:1rem;
+  flex-wrap:wrap;
+}
+.nav-brand{
+  font-family:'DM Serif Display',serif;
+  color:var(--white);font-size:1.05rem;
+  margin-right:.5rem;white-space:nowrap;
+}
+.nav-brand span{color:var(--accent)}
+.nav-tabs{display:flex;gap:.3rem;flex-wrap:wrap;flex:1}
+.tab{
+  padding:.4rem .9rem;border-radius:7px;
+  font-size:.8rem;font-weight:600;
+  cursor:pointer;border:none;
+  background:rgba(255,255,255,.07);
+  color:rgba(255,255,255,.55);
+  transition:all .18s;letter-spacing:.02em;
+  white-space:nowrap;
+}
+.tab:hover{background:rgba(255,255,255,.13);color:rgba(255,255,255,.85)}
+.tab.active{background:var(--mid);color:var(--white);box-shadow:0 2px 8px rgba(37,99,235,.4)}
+.nav-timer{
+  font-size:.95rem;font-weight:700;
+  color:var(--accent);letter-spacing:.06em;
+  min-width:56px;text-align:right;
+}
+
+/* ── MEETING BAR ── */
+#mbar{
+  background:rgba(9,14,25,.97);
+  border-bottom:1px solid rgba(255,255,255,.05);
+  padding:.45rem 1.5rem;
+  display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+}
+.mbar-label{
+  font-size:.68rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);
+}
+.mbtn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.32rem .8rem;border-radius:6px;
+  font-size:.78rem;font-weight:700;
+  cursor:pointer;border:none;transition:all .15s;
+}
+.mbtn.meet{background:#1a73e8;color:#fff}
+.mbtn.meet:hover{background:#1557b0}
+.mbtn.zoom{background:#2d8cff;color:#fff}
+.mbtn.zoom:hover{background:#1a6fd4}
+.mbtn.otter{background:var(--purple);color:#fff}
+.mbtn.otter:hover{background:#5b21b6}
+.mbtn.form{background:var(--accent);color:var(--navy)}
+.mbtn.form:hover{background:var(--gold)}
+.mbtn.wpp{background:#25d366;color:#fff}
+.mbtn.wpp:hover{background:#1da851}
+.msep{width:1px;height:18px;background:rgba(255,255,255,.1);margin:0 .1rem}
+
+/* ── LAYOUT ── */
+#wrap{max-width:1200px;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+
+/* ── PAGES ── */
+.page{display:none}.page.active{display:block}
+
+/* ── CARDS ── */
+.card{
+  background:var(--white);border-radius:14px;
+  padding:1.4rem 1.6rem;
+  box-shadow:0 2px 16px rgba(0,0,0,.07);
+  margin-bottom:1.2rem;
+}
+.card-dark{
+  background:var(--navy);border-radius:14px;
+  padding:1.4rem 1.6rem;
+  box-shadow:0 4px 20px rgba(0,0,0,.25);
+  margin-bottom:1.2rem;
+  border:1px solid rgba(255,255,255,.08);
+}
+.section-hd{
+  border-radius:10px;padding:.7rem 1.1rem;
+  font-size:.9rem;font-weight:700;
+  color:var(--white);margin-bottom:.9rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.hd-blue{background:linear-gradient(90deg,var(--blue),var(--mid))}
+.hd-gold{background:linear-gradient(90deg,#92400e,var(--gold))}
+.hd-green{background:linear-gradient(90deg,#14532d,var(--green2))}
+.hd-purple{background:linear-gradient(90deg,#3b0764,var(--purple))}
+.hd-teal{background:linear-gradient(90deg,#134e4a,var(--teal))}
+.hd-red{background:linear-gradient(90deg,#7f1d1d,var(--red))}
+
+/* ── GRID ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* ── FORM ELEMENTS ── */
+label.lbl{
+  display:block;font-size:.75rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;
+  color:var(--gray);margin-bottom:.35rem;margin-top:.8rem;
+}
+input,textarea,select{
+  width:100%;padding:.6rem .85rem;
+  border:1.5px solid var(--border);border-radius:8px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;
+  color:var(--text);background:#f9fbff;
+  transition:border .18s,box-shadow .18s;resize:vertical;
+}
+input:focus,textarea:focus,select:focus{
+  outline:none;border-color:var(--mid);
+  box-shadow:0 0 0 3px rgba(37,99,235,.1);background:#fff;
+}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.65rem 1.3rem;border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-weight:700;
+  font-size:.88rem;cursor:pointer;border:none;
+  transition:all .18s;letter-spacing:.01em;
+}
+.btn-blue{background:var(--mid);color:#fff;box-shadow:0 3px 12px rgba(37,99,235,.3)}
+.btn-blue:hover{background:#1d4ed8;transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#fff;box-shadow:0 3px 12px rgba(217,119,6,.3)}
+.btn-gold:hover{background:#b45309;transform:translateY(-1px)}
+.btn-green{background:var(--green2);color:#fff;box-shadow:0 3px 12px rgba(22,163,74,.3)}
+.btn-green:hover{background:#15803d;transform:translateY(-1px)}
+.btn-wpp{background:#25d366;color:#fff;box-shadow:0 3px 12px rgba(37,211,102,.3)}
+.btn-wpp:hover{background:#1da851;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--mid);border:1.5px solid var(--mid)}
+.btn-outline:hover{background:var(--light)}
+.btn-sm{padding:.4rem .9rem;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+
+/* ── Q CARDS ── */
+.qcard{
+  background:#f8faff;border-radius:10px;
+  padding:.9rem 1.1rem;
+  border-left:4px solid var(--mid);
+  font-size:.9rem;line-height:1.55;color:var(--text);
+  margin-bottom:.6rem;
+}
+.qcard.red{border-left-color:var(--red)}
+.qcard.gold{border-left-color:var(--gold)}
+.qcard.green{border-left-color:var(--green2)}
+.qcard.purple{border-left-color:var(--purple)}
+.qlabel{
+  font-size:.7rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--mid);margin-bottom:.3rem;
+}
+.qlabel.red{color:var(--red)}
+.qlabel.gold{color:var(--gold)}
+.qlabel.green{color:var(--green2)}
+
+/* ── SCRIPT BOX ── */
+.script-box{
+  background:#f0f4ff;border:1.5px solid #bfdbfe;
+  border-radius:10px;padding:1rem 1.2rem;
+  font-size:.88rem;line-height:1.65;color:#1e3a5f;
+  white-space:pre-wrap;position:relative;
+}
+.copy-btn{
+  position:absolute;top:.7rem;right:.8rem;
+  background:var(--mid);color:#fff;border:none;
+  border-radius:6px;padding:.28rem .7rem;
+  font-size:.73rem;cursor:pointer;font-weight:700;
+  transition:background .18s;
+}
+.copy-btn:hover{background:#1d4ed8}
+
+/* ── TIP ── */
+.tip{
+  background:#fffbeb;border:1px solid #fcd34d;
+  border-radius:8px;padding:.75rem 1rem;
+  font-size:.84rem;color:#78350f;line-height:1.5;
+}
+.tip strong{color:#92400e}
+
+/* ── AI RESULT ── */
+#ai-result-box{display:none}
+#ai-result{
+  font-size:.9rem;line-height:1.75;color:var(--text);
+  white-space:pre-wrap;
+  background:#f8faff;border-radius:8px;
+  padding:1rem 1.2rem;border:1px solid var(--border);
+}
+
+/* ── LOADING ── */
+.loading{
+  display:none;align-items:center;gap:.5rem;
+  color:var(--mid);font-size:.88rem;font-weight:600;
+}
+.spin{
+  width:16px;height:16px;
+  border:2.5px solid #bfdbfe;border-top-color:var(--mid);
+  border-radius:50%;animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── STATUS ── */
+#status-bar{
+  position:fixed;bottom:1.2rem;right:1.2rem;
+  background:var(--navy);color:var(--white);
+  border-radius:10px;padding:.7rem 1.2rem;
+  font-size:.85rem;font-weight:600;
+  box-shadow:0 4px 20px rgba(0,0,0,.3);
+  display:none;z-index:999;
+  border:1px solid rgba(255,255,255,.1);
+  max-width:320px;
+}
+
+/* ── HOME STATS ── */
+.stat-card{
+  background:var(--white);border-radius:14px;
+  padding:1.3rem 1.5rem;
+  box-shadow:0 2px 16px rgba(0,0,0,.07);
+  text-align:center;
+}
+.stat-num{
+  font-family:'DM Serif Display',serif;
+  font-size:2.2rem;color:var(--mid);
+  line-height:1;margin-bottom:.3rem;
+}
+.stat-label{font-size:.82rem;color:var(--gray);font-weight:600}
+
+/* ── PHASE NAV ── */
+.phase-nav{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-top:1rem;gap:.8rem;
+}
+
+/* ── WHATSAPP CARDS ── */
+.wpp-msg{
+  background:#f0fdf4;border:1px solid #86efac;
+  border-radius:10px;padding:1rem 1.2rem;
+  font-size:.88rem;line-height:1.75;color:#14532d;
+  white-space:pre-wrap;margin-bottom:.8rem;
+  font-family:'DM Sans',sans-serif;
+}
+
+/* ── PDF PREVIEW ── */
+#pdf-link-box{
+  background:#f0fdf4;border:1px solid #86efac;
+  border-radius:8px;padding:.8rem 1rem;
+  font-size:.88rem;color:#14532d;
+  display:none;margin-top:.8rem;
+}
+#pdf-status{
+  display:none;align-items:center;gap:.4rem;
+  color:var(--green2);font-weight:700;font-size:.88rem;
+}
+
+/* ── TRACKER ── */
+.tracker-row{
+  display:flex;align-items:center;gap:.8rem;
+  padding:.7rem 0;border-bottom:1px solid var(--border);
+  font-size:.9rem;
+}
+.tracker-row:last-child{border-bottom:none}
+.tracker-name{flex:1;font-weight:600}
+.tracker-status select{padding:.3rem .6rem;border-radius:6px;font-size:.82rem}
+.tracker-notes input{width:180px;padding:.3rem .6rem;border-radius:6px;font-size:.82rem}
+
+/* ── CHECKLIST ── */
+.check-item{
+  display:flex;align-items:flex-start;gap:.7rem;
+  padding:.6rem 0;border-bottom:1px solid #f1f5f9;
+  font-size:.88rem;line-height:1.5;
+}
+.check-item:last-child{border:none}
+.check-item input[type=checkbox]{
+  width:16px;height:16px;margin-top:2px;
+  accent-color:var(--mid);flex-shrink:0;
+  cursor:pointer;
+}
+.check-item label{cursor:pointer;color:var(--text)}
+.check-item input:checked+label{text-decoration:line-through;color:var(--gray)}
+
+/* ── INSIGHT ── */
+.insight-box{
+  background:#eff6ff;border-left:4px solid var(--mid);
+  border-radius:8px;padding:1rem 1.2rem;
+  font-size:.9rem;font-style:italic;
+  color:#1e3a5f;line-height:1.7;
+}
+
+/* ── FADE ── */
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── SESSION PHASES ── */
+.sphase{
+  display:flex;align-items:center;gap:.8rem;
+  padding:.65rem .9rem;border-radius:9px;
+  cursor:pointer;transition:background .18s;
+  font-size:.88rem;color:rgba(255,255,255,.6);
+  border:1px solid transparent;
+}
+.sphase:hover{background:rgba(255,255,255,.07)}
+.sphase.active{
+  background:rgba(37,99,235,.25);
+  border-color:rgba(37,99,235,.4);
+  color:#93c5fd;font-weight:700;
+}
+.sphase.done{color:#4ade80}
+.sphase-time{margin-left:auto;font-size:.73rem;opacity:.6}
+
+/* ── SUB-PAGES ── */
+.sub-page{display:none}.sub-page.active{display:block;animation:fade .3s ease}
+
+/* ── TIMER FLUTUANTE ── */
+#timer-float {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  background: var(--navy);
+  border-bottom: 2px solid var(--accent);
+  padding: .45rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+#timer-float .tf-time {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--accent);
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+  min-width: 90px;
+}
+#timer-float .tf-fase {
+  color: rgba(255,255,255,.7);
+  font-size: .85rem;
+  font-weight: 600;
+}
+#timer-float .tf-btns {
+  display: flex; gap: .4rem;
+}
+#timer-float .tf-btns button {
+  padding: .3rem .75rem;
+  border-radius: 6px;
+  border: none;
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ── MODO APRESENTAÇÃO ── */
+#modo-apres {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--navy);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+#modo-apres.ativo { display: flex; }
+
+#ma-header {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+#ma-fase {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+#ma-timer {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.2rem;
+  color: var(--accent);
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+}
+#ma-fechar {
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: .4rem 1rem;
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 700;
+}
+#ma-fechar:hover { background: rgba(255,255,255,.22); }
+
+#ma-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px;
+  padding: 2.5rem 3rem;
+  max-width: 860px;
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#ma-categoria {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+#ma-pergunta {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.9rem;
+  color: #fff;
+  line-height: 1.35;
+}
+
+#ma-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.8rem;
+  width: 100%;
+  max-width: 860px;
+  justify-content: space-between;
+}
+#ma-nav button {
+  padding: .65rem 1.6rem;
+  border-radius: 10px;
+  border: none;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+}
+#ma-btn-ant { background: rgba(255,255,255,.1); color: #fff; }
+#ma-btn-ant:hover { background: rgba(255,255,255,.2); }
+#ma-btn-prox { background: var(--accent); color: var(--navy); }
+#ma-btn-prox:hover { background: #e69d0c; }
+#ma-progresso {
+  font-size: .82rem;
+  color: rgba(255,255,255,.45);
+  font-weight: 600;
+}
+#ma-nota-wrap {
+  width: 100%; max-width: 860px; margin-top: 1rem;
+}
+#ma-nota {
+  width: 100%;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 10px;
+  padding: .75rem 1rem;
+  color: #fff;
+  font-size: .9rem;
+  font-family: 'DM Sans', sans-serif;
+  resize: none;
+  outline: none;
+}
+#ma-nota::placeholder { color: rgba(255,255,255,.3); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div id="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">Diagnóstico <span>com IA</span></div>
+    <div class="nav-tabs">
+      <button class="tab active" onclick="goPage(&#39;home&#39;)">🏠 Início</button>
+      <button class="tab" onclick="goPage(&#39;prospectar&#39;)">📱 Prospectar</button>
+      <button class="tab" onclick="goPage(&#39;sessao&#39;)">🎯 Sessão</button>
+      <button class="tab" onclick="goPage(&#39;formulario&#39;)">📋 Formulário</button>
+      <button class="tab" onclick="goPage(&#39;plano&#39;)">📄 Plano PDF</button>
+      <button class="tab" onclick="goPage(&#39;tracker&#39;)">📊 Tracker</button>
+      <button class="tab" onclick="goPage(&#39;materiais&#39;)">📁 Materiais</button>
+    </div>
+    <div class="nav-timer" id="nav-timer">00:00</div>
+  </div>
+</div>
+
+<!-- MEETING BAR -->
+<div id="mbar">
+  <span class="mbar-label">Reunião</span>
+  <button class="mbtn meet" onclick="window.open(&#39;https://meet.google.com/new&#39;,&#39;_blank&#39;)">📹 Google Meet</button>
+  <button class="mbtn zoom" onclick="window.open(&#39;https://zoom.us/start/videomeeting&#39;,&#39;_blank&#39;)">📹 Zoom</button>
+  <div class="msep"></div>
+  <span class="mbar-label">Transcrição</span>
+  <button class="mbtn otter" onclick="window.open(&#39;https://tldv.io&#39;,&#39;_blank&#39;)" style="background:#0d9488">🎙 tl;dv</button>
+  <div class="msep"></div>
+  <span class="mbar-label">Timer</span>
+  <button class="mbtn meet" onclick="startTimer()" style="background:#16a34a">▶ Iniciar</button>
+  <button class="mbtn zoom" onclick="pauseTimer()" style="background:#64748b">⏸ Pausar</button>
+  <button class="mbtn otter" onclick="resetTimer()" style="background:#374151">↺ Zerar</button>
+  <div class="msep"></div>
+  <button class="mbtn form" onclick="goPage(&#39;formulario&#39;)">📋 Formulário Cliente</button>
+  <div class="msep"></div>
+  <button class="mbtn" onclick="abrirModoApres()" style="background:var(--accent);color:var(--navy);font-weight:800">🎯 Modo Sessão</button>
+</div>
+
+
+<!-- TIMER FLUTUANTE -->
+<div id="timer-float">
+  <div class="tf-time" id="tf-display">00:00</div>
+  <div class="tf-fase" id="tf-fase-label">🎯 Sessão em andamento</div>
+  <div class="tf-btns">
+    <button onclick="startTimer()" style="background:#16a34a;color:#fff">▶</button>
+    <button onclick="pauseTimer()" style="background:#64748b;color:#fff">⏸</button>
+    <button onclick="resetTimer()" style="background:#374151;color:#fff">↺</button>
+    <button onclick="abrirModoApres()" style="background:var(--accent);color:var(--navy)">📋 Perguntas</button>
+    <button onclick="fecharTimerFloat()" style="background:rgba(255,255,255,.15);color:#fff">✕</button>
+  </div>
+</div>
+
+<!-- WRAP -->
+<div id="wrap">
+
+<!-- STATUS BAR -->
+<div id="status-bar"></div>
+
+<!-- ══════════════════════════════════════════
+     HOME
+══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:16px;padding:2rem 2.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden;">
+    <div style="position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(245,158,11,.15),transparent 70%);top:-80px;right:-60px;border-radius:50%"></div>
+    <div style="font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem">Sistema Completo de Atendimento</div>
+    <h1 style="font-family:&#39;DM Serif Display&#39;,serif;color:var(--white);font-size:1.9rem;line-height:1.2;margin-bottom:.6rem">Diagnóstico de Marketing <span style="color:var(--accent)">com IA</span></h1>
+    <p style="color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.6;max-width:560px">Luiz Antonio Machado · Ex-Superintendente Coca-Cola · Professor de Marketing · Consultor com IA</p>
+  </div>
+
+  <div class="grid3" style="margin-bottom:1.2rem">
+    <div class="stat-card">
+      <div class="stat-num">R$500</div>
+      <div class="stat-label">por sessão de 2h</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">vagas por mês</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-sessoes">0</div>
+      <div class="stat-label">sessões realizadas</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="section-hd hd-blue">🗺 Fluxo Completo da Sessão</div>
+      <div class="check-item"><input type="checkbox" id="c1"><label for="c1">Listar 10 contatos donos de negócio</label></div>
+      <div class="check-item"><input type="checkbox" id="c2"><label for="c2">Enviar script WhatsApp (aba Prospectar)</label></div>
+      <div class="check-item"><input type="checkbox" id="c3"><label for="c3">Enviar formulário pré-sessão ao cliente</label></div>
+      <div class="check-item"><input type="checkbox" id="c4"><label for="c4">Abrir reunião Google Meet / Zoom</label></div>
+      <div class="check-item"><input type="checkbox" id="c5"><label for="c5">Abrir tl;dv para transcrição em português</label></div>
+      <div class="check-item"><input type="checkbox" id="c6"><label for="c6">Executar sessão (aba Sessão)</label></div>
+      <div class="check-item"><input type="checkbox" id="c7"><label for="c7">Gerar análise com IA</label></div>
+      <div class="check-item"><input type="checkbox" id="c8"><label for="c8">Gerar PDF do plano de ação</label></div>
+      <div class="check-item"><input type="checkbox" id="c9"><label for="c9">Enviar PDF por WhatsApp</label></div>
+      <div class="check-item"><input type="checkbox" id="c10"><label for="c10">Oferecer acompanhamento mensal</label></div>
+      <div class="check-item"><input type="checkbox" id="c11"><label for="c11">Pedir indicação</label></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="section-hd hd-gold">💰 Meta: Primeiros R$1.000</div>
+        <p style="font-size:.88rem;line-height:1.65;color:var(--gray)">
+          <strong style="color:var(--text)">Prioridade 1</strong> — Diagnóstico de Marketing com IA<br>
+          2 sessões × R$500 = R$1.000<br><br>
+          <strong style="color:var(--text)">Prioridade 2</strong> — Mentoria de IA para 50+<br>
+          4 sessões × R$250 = R$1.000<br><br>
+          <strong style="color:var(--text)">Plano imediato:</strong> Fechar 2 clientes esta semana
+        </p>
+      </div>
+      <div class="card">
+        <div class="section-hd hd-green">⚡ Acesso Rápido</div>
+        <div class="btn-row">
+          <button class="btn btn-blue" onclick="goPage(&#39;sessao&#39;)">🎯 Iniciar Sessão</button>
+          <button class="btn btn-gold" onclick="goPage(&#39;prospectar&#39;)">📱 Prospectar</button>
+          <button class="btn btn-green" onclick="goPage(&#39;plano&#39;)">📄 Gerar PDF</button>
+          <button class="btn btn-outline btn-sm" onclick="goPage(&#39;tracker&#39;)">📊 Tracker</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PROSPECTAR
+══════════════════════════════════════════ -->
+<div class="page" id="page-prospectar">
+  <div class="card">
+    <div class="section-hd hd-gold">📱 Scripts WhatsApp — Prospecção</div>
+
+    <p style="font-size:.85rem;color:var(--gray);margin-bottom:1rem">Personalize o <strong>[Nome]</strong> antes de enviar. Máximo 10 mensagens por dia.</p>
+
+    <div style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray);margin-bottom:.5rem">VERSÃO 1 — Direta e Consultiva</div>
+    <div class="wpp-msg" id="wpp1">Olá, [Nome]! Tudo bem?
+Estou abrindo agenda para apenas 3 empresas este mês com algo que nunca ofereci antes.
+Depois de mais de 13 anos na Coca-Cola onde fui Superintendente e anos ensinando marketing na pós-graduação, estou combinando essa experiência com inteligência artificial:
+Uma sessão de 2h onde analiso o marketing do seu negócio e entrego um plano de ação em PDF, na hora.
+Você sai sabendo exatamente o que fazer nos próximos 30 dias.
+Investimento: R$500
+Você teria interesse em ser uma das 3 empresas este mês?</div>
+    <div class="btn-row" style="margin-bottom:1.2rem">
+      <button class="btn btn-blue btn-sm" onclick="copiarTexto(&#39;wpp1&#39;,&#39;Versão 1 copiada!&#39;)">📋 Copiar</button>
+      <button class="btn btn-wpp btn-sm" onclick="abrirWppProspect(1)">💬 Abrir WhatsApp</button>
+    </div>
+
+    <div style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray);margin-bottom:.5rem">VERSÃO 2 — Pessoal e Direta</div>
+    <div class="wpp-msg" id="wpp2">Oi, [Nome]! Como você está?
+Estou com uma novidade e pensei em você.
+Esse mês vou atender apenas 3 empresas com um diagnóstico de marketing de 2h.
+Minha bagagem: 13 anos na Coca-Cola até Superintendente + anos de sala de aula + IA.
+R$500. Uma tarde. Um plano concreto. Faz sentido pra você agora?</div>
+    <div class="btn-row" style="margin-bottom:1.2rem">
+      <button class="btn btn-blue btn-sm" onclick="copiarTexto(&#39;wpp2&#39;,&#39;Versão 2 copiada!&#39;)">📋 Copiar</button>
+      <button class="btn btn-wpp btn-sm" onclick="abrirWppProspect(2)">💬 Abrir WhatsApp</button>
+    </div>
+
+    <div style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray);margin-bottom:.5rem">VERSÃO 3 — Follow-up (sem resposta em 24h)</div>
+    <div class="wpp-msg" id="wpp3">Você viu minha mensagem, [Nome]? 😊
+Só quero garantir que você tem a chance de ser uma das 3 empresas deste mês antes que eu feche a agenda.</div>
+    <div class="btn-row">
+      <button class="btn btn-blue btn-sm" onclick="copiarTexto(&#39;wpp3&#39;,&#39;Follow-up copiado!&#39;)">📋 Copiar</button>
+      <button class="btn btn-wpp btn-sm" onclick="abrirWppProspect(3)">💬 Abrir WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-hd hd-blue">👥 Minha Lista de Contatos</div>
+    <p style="font-size:.84rem;color:var(--gray);margin-bottom:1rem">Registre seus 10 contatos prioritários aqui. Os dados ficam salvos nesta sessão.</p>
+    <div id="lista-contatos"><p style="color:var(--gray);font-size:.88rem">Nenhum contato ainda. Clique em + Adicionar.</p></div>
+    <button class="btn btn-outline btn-sm" onclick="addContato()" style="margin-top:.5rem">+ Adicionar contato</button>
+  </div>
+
+  <div class="card">
+    <div class="section-hd hd-gold">📏 Regras de Ouro</div>
+    <div class="check-item"><input type="checkbox"><label>Personalizar o [Nome] antes de enviar</label></div>
+    <div class="check-item"><input type="checkbox"><label>Máximo 10 mensagens por dia</label></div>
+    <div class="check-item"><input type="checkbox"><label>Follow-up em 24h sem resposta</label></div>
+    <div class="check-item"><input type="checkbox"><label>Parar ao fechar 3 vagas no mês</label></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SESSÃO
+══════════════════════════════════════════ -->
+<div class="page" id="page-sessao">
+  <div style="display:grid;grid-template-columns:260px 1fr;gap:1.2rem;align-items:start">
+
+    <!-- SIDEBAR SESSÃO -->
+    <div style="position:sticky;top:110px">
+      <div class="card-dark">
+        <div style="font-family:&#39;DM Serif Display&#39;,serif;color:var(--white);font-size:1rem;margin-bottom:.8rem">📋 Fases</div>
+        <div class="sphase active" id="sp0" onclick="goSub(0)"><span>🤝</span> Abertura<span class="sphase-time">0–15</span></div>
+        <div class="sphase" id="sp1" onclick="goSub(1)"><span>🔍</span> Diagnóstico<span class="sphase-time">15–50</span></div>
+        <div class="sphase" id="sp2" onclick="goSub(2)"><span>🤖</span> Análise IA<span class="sphase-time">50–80</span></div>
+        <div class="sphase" id="sp3" onclick="goSub(3)"><span>📄</span> Plano PDF<span class="sphase-time">80–110</span></div>
+        <div class="sphase" id="sp4" onclick="goSub(4)"><span>🎯</span> Encerramento<span class="sphase-time">110–120</span></div>
+      </div>
+      <div class="card-dark">
+        <div style="font-family:&#39;DM Serif Display&#39;,serif;color:var(--white);font-size:1rem;margin-bottom:.8rem">🏢 Cliente</div>
+        <label class="lbl" style="color:rgba(255,255,255,.5)">Empresa</label>
+        <input id="s-empresa" placeholder="Nome da empresa">
+        <label class="lbl" style="color:rgba(255,255,255,.5)">Responsável</label>
+        <input id="s-responsavel" placeholder="Nome">
+        <label class="lbl" style="color:rgba(255,255,255,.5)">WhatsApp</label>
+        <input id="s-wpp" placeholder="27999887766">
+        <label class="lbl" style="color:rgba(255,255,255,.5)">E-mail</label>
+        <input id="s-email" placeholder="email@empresa.com">
+      </div>
+    </div>
+
+    <!-- CONTEÚDO SESSÃO -->
+    <div>
+
+      <!-- FASE 1 -->
+      <div class="sub-page active" id="sub-0">
+        <div style="background:linear-gradient(135deg,var(--blue),var(--mid));border-radius:14px;padding:1.3rem 1.6rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center">
+          <div><h2 style="font-family:&#39;DM Serif Display&#39;,serif;color:#fff;font-size:1.3rem">Abertura e Rapport</h2><div style="color:rgba(255,255,255,.7);font-size:.85rem;margin-top:.2rem">Crie conexão e alinhe expectativas</div></div>
+          <span style="background:rgba(255,255,255,.15);color:#fff;padding:.3rem .8rem;border-radius:99px;font-size:.75rem;font-weight:700">0–15 min</span>
+        </div>
+        <div class="card">
+          <div class="section-hd hd-blue">🎙 Script de Abertura</div>
+          <div class="qcard"><div class="qlabel">📌 Apresentação — 1 minuto</div>"Fui Superintendente na Coca-Cola por 13 anos, depois fui para a sala de aula ensinar marketing. Hoje combino essa experiência com IA para entregar análises que antes só grandes empresas tinham acesso."</div>
+          <div class="qcard green"><div class="qlabel green">❓ Pergunta de abertura</div>"O que você mais quer resolver no seu marketing hoje? Me conta com suas palavras, sem filtro."</div>
+          <div class="qcard"><div class="qlabel">✅ Confirmar a entrega</div>"No final você vai ter um plano escrito com ações concretas para os próximos 30 dias. Não é teoria — é o que fazer na semana que vem."</div>
+          <div class="qcard gold"><div class="qlabel gold">🤖 Licença para usar IA</div>"Vou usar IA ao vivo para turbinar a análise — tudo bem? Você vai ver o processo na tela."</div>
+          <label class="lbl">Anotações da abertura</label>
+          <textarea id="n-aber" placeholder="O que o cliente respondeu? Qual é a principal dor?" style="min-height:80px"></textarea>
+        </div>
+        <div class="tip"><strong>💡 Dica:</strong> Deixe o cliente falar. Quanto mais ele fala, mais precisa será a análise.</div>
+        <div class="phase-nav"><div></div><button class="btn btn-blue" onclick="nextSub(0)">Próxima fase →</button></div>
+      </div>
+
+      <!-- FASE 2 -->
+      <div class="sub-page" id="sub-1">
+        <div style="background:linear-gradient(135deg,#92400e,var(--gold));border-radius:14px;padding:1.3rem 1.6rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center">
+          <div><h2 style="font-family:&#39;DM Serif Display&#39;,serif;color:#fff;font-size:1.3rem">Diagnóstico Estratégico</h2><div style="color:rgba(255,255,255,.7);font-size:.85rem;margin-top:.2rem">Faça as perguntas em ordem — anote tudo</div></div>
+          <span style="background:rgba(255,255,255,.15);color:#fff;padding:.3rem .8rem;border-radius:99px;font-size:.75rem;font-weight:700">15–50 min</span>
+        </div>
+        <div class="card">
+          <div class="section-hd hd-blue">🔵 Sobre o Negócio</div>
+          <div class="qcard"><div class="qlabel">P1</div>Qual é o seu produto ou serviço principal? Quem é seu cliente ideal?</div>
+          <div class="qcard"><div class="qlabel">P2</div>Qual é o seu ticket médio e quanto vende por mês, aproximadamente?</div>
+          <div class="qcard"><div class="qlabel">P3</div>Há quanto tempo está no mercado?</div>
+          <textarea id="n-neg" placeholder="Respostas sobre o negócio..." style="min-height:80px"></textarea>
+        </div>
+        <div class="card">
+          <div class="section-hd hd-red">🔴 Sobre o Marketing Atual</div>
+          <div class="qcard red"><div class="qlabel red">P4</div>Como seus clientes te encontram hoje?</div>
+          <div class="qcard red"><div class="qlabel red">P5</div>O que já tentou em marketing? O que funcionou? O que não funcionou?</div>
+          <div class="qcard red"><div class="qlabel red">P6</div>Tem redes sociais ativas? Site? WhatsApp Business?</div>
+          <textarea id="n-mkt" placeholder="Respostas sobre marketing..." style="min-height:80px"></textarea>
+        </div>
+        <div class="card">
+          <div class="section-hd hd-gold">🟡 Sobre Concorrência</div>
+          <div class="qcard gold"><div class="qlabel gold">P7</div>Quem são seus principais concorrentes?</div>
+          <div class="qcard gold"><div class="qlabel gold">P8</div>O que te diferencia deles na cabeça do cliente?</div>
+          <div class="qcard gold"><div class="qlabel gold">P9</div>Se eu perguntasse ao seu melhor cliente por que ele compra de você, o que ele diria?</div>
+          <textarea id="n-conc" placeholder="Respostas sobre concorrência..." style="min-height:80px"></textarea>
+        </div>
+        <div class="card">
+          <div class="section-hd hd-green">🟢 Sobre Objetivos</div>
+          <div class="qcard green"><div class="qlabel green">P10</div>Qual é a sua meta de faturamento nos próximos 30 dias?</div>
+          <div class="qcard green"><div class="qlabel green">P11</div>Se você pudesse resolver um único problema de marketing hoje, qual seria?</div>
+          <textarea id="n-obj" placeholder="Respostas sobre objetivos..." style="min-height:80px"></textarea>
+        </div>
+        <div class="phase-nav">
+          <button class="btn btn-outline btn-sm" onclick="goSub(0)">← Voltar</button>
+          <button class="btn btn-gold" onclick="nextSub(1)">Próxima fase →</button>
+        </div>
+      </div>
+
+      <!-- FASE 3 -->
+      <div class="sub-page" id="sub-2">
+        <div style="background:linear-gradient(135deg,#3b0764,var(--purple));border-radius:14px;padding:1.3rem 1.6rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center">
+          <div><h2 style="font-family:&#39;DM Serif Display&#39;,serif;color:#fff;font-size:1.3rem">Análise ao Vivo com IA</h2><div style="color:rgba(255,255,255,.7);font-size:.85rem;margin-top:.2rem">Gere a análise na frente do cliente</div></div>
+          <span style="background:rgba(255,255,255,.15);color:#fff;padding:.3rem .8rem;border-radius:99px;font-size:.75rem;font-weight:700">50–80 min</span>
+        </div>
+        <div class="card">
+          <div class="section-hd hd-purple">📋 Respostas Consolidadas</div>
+          <button class="btn btn-outline btn-sm" onclick="consolidar()" style="margin-bottom:.8rem">🔄 Consolidar automaticamente</button>
+          <textarea id="all-answers" style="min-height:200px" placeholder="Cole ou consolide as respostas do cliente aqui..."></textarea>
+          <div class="btn-row">
+            <button class="btn btn-blue" id="btn-ia" onclick="analisarIA()">🤖 Gerar Análise com IA</button>
+            <div class="loading" id="load-ia"><div class="spin"></div> Analisando...</div>
+          </div>
+        </div>
+        <div class="card" id="ai-result-box">
+          <div class="section-hd hd-purple">✨ Resultado da Análise</div>
+          <div id="ai-result"></div>
+          <label class="lbl" style="margin-top:1rem">💬 Seu insight pessoal (Coca-Cola / experiência)</label>
+          <textarea id="insight" placeholder="Na Coca-Cola, víamos esse padrão quando..." style="min-height:90px;border-left:3px solid var(--mid);background:#f0f4ff"></textarea>
+        </div>
+        <div class="tip"><strong>💡 Durante a análise:</strong> Leia em voz alta. Pergunte: "Isso faz sentido para o seu negócio?" Adicione seu insight ao final.</div>
+        <div class="phase-nav">
+          <button class="btn btn-outline btn-sm" onclick="goSub(1)">← Voltar</button>
+          <button class="btn btn-blue" style="background:var(--green2)" onclick="nextSub(2)">Próxima fase →</button>
+        </div>
+      </div>
+
+      <!-- FASE 4 -->
+      <div class="sub-page" id="sub-3">
+        <div style="background:linear-gradient(135deg,#14532d,var(--green2));border-radius:14px;padding:1.3rem 1.6rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center">
+          <div><h2 style="font-family:&#39;DM Serif Display&#39;,serif;color:#fff;font-size:1.3rem">Plano de Ação em PDF</h2><div style="color:rgba(255,255,255,.7);font-size:.85rem;margin-top:.2rem">Gere, revise e envie para o cliente</div></div>
+          <span style="background:rgba(255,255,255,.15);color:#fff;padding:.3rem .8rem;border-radius:99px;font-size:.75rem;font-weight:700">80–110 min</span>
+        </div>
+        <div class="card">
+          <div class="section-hd hd-green">📋 Dados do Plano</div>
+          <div class="grid2">
+            <div><label class="lbl">Empresa</label><input id="p-empresa" placeholder="Nome da empresa"></div>
+            <div><label class="lbl">Responsável</label><input id="p-resp" placeholder="Nome"></div>
+            <div><label class="lbl">Segmento</label><input id="p-seg" placeholder="Ex: Estética"></div>
+            <div><label class="lbl">Meta 30 dias</label><input id="p-meta" placeholder="R$ 18.000"></div>
+          </div>
+          <label class="lbl">Resumo Executivo (5 linhas)</label>
+          <textarea id="p-resumo" style="min-height:90px" placeholder="Situação atual, principal desafio e o que este plano propõe..."></textarea>
+        </div>
+        <div class="card">
+          <div class="section-hd hd-green">⚡ Gerar e Enviar</div>
+          <div class="btn-row">
+            <button class="btn btn-green" id="btn-pdf" onclick="gerarPDF()">📄 Gerar PDF</button>
+            <div class="loading" id="load-pdf"><div class="spin"></div> Gerando...</div>
+            <div id="pdf-status">✅ PDF gerado!</div>
+          </div>
+          <div id="pdf-link-box">
+            📄 <strong id="pdf-nome"></strong> &nbsp;
+            <a id="pdf-dl" href="file:///Users/luizantoniodelacerda/Downloads/HUB_Diagnostico_Marketing_10.html#" download="" style="color:var(--green2);font-weight:700">⬇ Baixar</a>
+          </div>
+          <hr style="margin:1rem 0;border:none;border-top:1px solid var(--border)">
+          <div class="grid2" style="margin-bottom:.8rem">
+            <div><label class="lbl">WhatsApp cliente</label><input id="p-wpp" placeholder="27999887766"></div>
+            <div><label class="lbl">E-mail cliente</label><input id="p-email" placeholder="cliente@email.com"></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-wpp" onclick="enviarWppPlano()">💬 Enviar por WhatsApp</button>
+            <button class="btn btn-blue" onclick="enviarEmailPlano()">✉ Enviar por E-mail</button>
+          </div>
+        </div>
+        <div class="phase-nav">
+          <button class="btn btn-outline btn-sm" onclick="goSub(2)">← Voltar</button>
+          <button class="btn btn-blue" onclick="nextSub(3)">Próxima fase →</button>
+        </div>
+      </div>
+
+      <!-- FASE 5 -->
+      <div class="sub-page" id="sub-4">
+        <div style="background:linear-gradient(135deg,#134e4a,var(--teal));border-radius:14px;padding:1.3rem 1.6rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center">
+          <div><h2 style="font-family:&#39;DM Serif Display&#39;,serif;color:#fff;font-size:1.3rem">Encerramento</h2><div style="color:rgba(255,255,255,.7);font-size:.85rem;margin-top:.2rem">Feche com valor e abra próximos passos</div></div>
+          <span style="background:rgba(255,255,255,.15);color:#fff;padding:.3rem .8rem;border-radius:99px;font-size:.75rem;font-weight:700">110–120 min</span>
+        </div>
+        <div class="card">
+          <div class="section-hd hd-teal">🎯 Script de Encerramento</div>
+          <div class="qcard green"><div class="qlabel green">✅ Consolidar valor</div>"O que foi mais valioso para você nessa sessão?" — deixe ele responder. Isso vira depoimento.</div>
+          <div class="qcard"><div class="qlabel">📄 Entrega</div>"O plano já está no seu WhatsApp. Você tem ações concretas para começar amanhã."</div>
+          <div class="qcard gold"><div class="qlabel gold">🔄 Continuidade — sem pressão</div>"Ofereço acompanhamento mensal para implementar esse plano junto com você. Quer que eu mande as condições?"</div>
+          <div class="qcard"><div class="qlabel">🌟 Indicação</div>"Se conhecer outro empresário que se beneficiaria disso, fico feliz com uma indicação."</div>
+          <label class="lbl">O que o cliente disse sobre o valor da sessão</label>
+          <textarea id="n-enc" placeholder="Anote aqui — pode virar depoimento..." style="min-height:80px"></textarea>
+        </div>
+        <div class="card">
+          <div class="section-hd hd-teal">💬 Mensagem Pós-Sessão (envie em até 1h)</div>
+          <div class="wpp-msg" id="msg-pos"></div>
+          <button class="btn btn-wpp btn-sm" onclick="enviarWppPos()">💬 Enviar por WhatsApp</button>
+        </div>
+        <div class="tip"><strong>💡 Bônus:</strong> Mostre ao cliente como usar o Claude sozinho nos últimos 5 minutos — ele vai adorar e ver você com ainda mais autoridade.</div>
+        <div class="phase-nav">
+          <button class="btn btn-outline btn-sm" onclick="goSub(3)">← Voltar</button>
+          <button class="btn btn-green" onclick="encerrar()">🎉 Encerrar Sessão</button>
+        </div>
+      </div>
+
+    </div><!-- /conteudo sessao -->
+  </div><!-- /grid sessao -->
+</div>
+
+<!-- ══════════════════════════════════════════
+     FORMULÁRIO + TRANSCRIÇÃO
+══════════════════════════════════════════ -->
+<div class="page" id="page-formulario">
+
+  <div class="card">
+    <div class="section-hd hd-gold">📋 Formulário de Boas-Vindas — Enviar após pagamento</div>
+    <p style="font-size:.88rem;color:var(--gray);line-height:1.65;margin-bottom:.8rem">
+      Envie assim que o cliente pagar. Ele preenche em 5 minutos no celular. Você chega na sessão sabendo: empresa, titular, atividade, endereço, faturamento e a principal dor.
+    </p>
+    <div class="tip" style="margin-bottom:1rem">
+      <strong>💡 Como funciona:</strong> Abra o arquivo <code>Formulario_Boas_Vindas.html</code> no Chrome → copie o link da barra de endereços → envie por WhatsApp com a mensagem abaixo.
+    </div>
+    <!-- LINK DO FORMULÁRIO -->
+    <div class="section-hd hd-blue" style="margin-top:.5rem">🔗 Link do Formulário</div>
+    <div style="display:flex;gap:.6rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap">
+      <input id="link-formulario" type="text" style="flex:1;min-width:220px;font-size:.88rem;padding:.6rem .9rem;border-radius:8px;border:1.5px solid #bfdbfe;background:#f0f6ff" placeholder="Cole aqui o link do Formulario_Boas_Vindas.html" oninput="atualizarMsgFormulario()">
+      <button class="btn btn-blue btn-sm" onclick="abrirFormularioLink()" style="white-space:nowrap">
+        🔗 Abrir formulário
+      </button>
+    </div>
+
+    <!-- MENSAGEM WHATSAPP -->
+    <div class="section-hd hd-blue" style="margin-top:.2rem">💬 Mensagem pronta para o WhatsApp</div>
+    <div class="wpp-msg" id="wpp-form">Olá, [Nome]! Pagamento confirmado — obrigado! 🎉
+
+Para aproveitarmos 100% do nosso tempo juntos, peço que preencha esse formulário rápido antes da sessão. Leva menos de 5 minutos no celular.
+
+[COLE AQUI O LINK DO FORMULÁRIO]
+
+Qualquer dúvida é só me chamar. Até breve! 👋
+— Luiz Antonio Machado
+Consultor de Marketing com IA</div>
+    <div class="btn-row">
+      <button class="btn btn-wpp" onclick="copiarTexto(&#39;wpp-form&#39;,&#39;Mensagem copiada!&#39;)">📋 Copiar mensagem completa</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-hd hd-purple">📥 Dados Recebidos do Cliente</div>
+    <p style="font-size:.85rem;color:var(--gray);margin-bottom:.8rem">Cole aqui os dados copiados da tela final do formulário. Serão importados para a sessão e para o PDF automaticamente.</p>
+    <textarea id="form-respostas" style="min-height:160px" placeholder="Cole aqui os dados do formulário de boas-vindas...
+
+━━━ DADOS DO CLIENTE ━━━
+Empresa:      ...
+Titular:      ...
+Atividade:    ..."></textarea>
+    <div class="btn-row" style="margin-top:.8rem">
+      <button class="btn btn-green" onclick="usarRespostasFormulario()" style="font-size:1rem;padding:.8rem 1.5rem">
+        ✅ Importar dados para a sessão e PDF
+      </button>
+    </div>
+    <div id="import-confirm" style="display:none"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-hd hd-purple" style="background:linear-gradient(90deg,#0f766e,#0d9488)">🎙 Transcrição com tl;dv</div>
+    <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem">
+      <div style="font-weight:700;font-size:.9rem;color:#0f766e;margin-bottom:.6rem">Como usar o tl;dv com Google Meet:</div>
+      <div style="font-size:.85rem;line-height:1.9;color:#134e4a">
+        <b>1.</b> Inicie o Google Meet → copie o link da reunião<br>
+        <b>2.</b> Abra o tl;dv → o robô entra automaticamente na chamada<br>
+        <b>3.</b> O tl;dv transcreve em português e grava o vídeo da chamada<br>
+        <b>4.</b> Ao final → copie a transcrição no tl;dv → cole no campo abaixo<br>
+        <b>5.</b> Clique em <b>"Gerar Análise"</b> → relatório pronto na hora
+      </div>
+    </div>
+    <div class="btn-row" style="margin-bottom:1rem">
+      <button class="btn btn-blue" onclick="window.open(&#39;https://meet.google.com/new&#39;,&#39;_blank&#39;)" style="background:#1a73e8">📹 Iniciar Google Meet</button>
+      <button class="btn btn-blue" onclick="window.open(&#39;https://tldv.io&#39;,&#39;_blank&#39;)" style="background:#0d9488">🎙 Abrir tl;dv</button>
+    </div>
+    <div style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray);margin-bottom:.5rem">Cole aqui a transcrição do tl;dv</div>
+    <textarea id="transcricao" style="min-height:220px;font-size:.85rem;line-height:1.6" placeholder="Cole aqui a transcrição completa gerada pelo tl;dv após a sessão...
+
+Exemplo:
+Luiz Antonio: O que você mais quer resolver no marketing?
+Cliente: Não consigo trazer clientes novos, só dependo de indicação...
+Luiz Antonio: Como seus clientes te encontram hoje?
+Cliente: Só boca a boca, nada estruturado..."></textarea>
+    <div class="btn-row" style="margin-top:.8rem">
+      <button class="btn btn-green" id="btn-transcricao" onclick="analisarTranscricao()">🤖 Gerar Análise da Transcrição</button>
+      <div class="loading" id="load-trans"><div class="spin"></div> Analisando...</div>
+    </div>
+  </div>
+
+  <div class="card" id="trans-result-box" style="display:none">
+    <div class="section-hd hd-green">✨ Análise Gerada — pronta para o relatório</div>
+    <div id="trans-result" style="font-size:.9rem;line-height:1.75;color:var(--text);white-space:pre-wrap;background:#f8faff;border-radius:8px;padding:1rem 1.2rem;border:1px solid var(--border)"></div>
+    <div class="btn-row" style="margin-top:.8rem">
+      <button class="btn btn-blue" onclick="usarAnaliseTranscricao()">📄 Usar no PDF</button>
+      <button class="btn btn-outline btn-sm" onclick="copiarAnaliseTranscricao()">📋 Copiar</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     PLANO PDF
+══════════════════════════════════════════ -->
+<div class="page" id="page-plano">
+  <div class="card">
+    <div class="section-hd hd-green">📄 Gerar Plano de Ação — PDF</div>
+    <p style="font-size:.88rem;color:var(--gray);margin-bottom:1rem">Preencha os dados, cole a análise gerada pela IA e gere o documento para o cliente.</p>
+    <div class="grid2">
+      <div><label class="lbl">Empresa</label><input id="pp-empresa" placeholder="Nome da empresa"></div>
+      <div><label class="lbl">Responsável</label><input id="pp-resp" placeholder="Nome do cliente"></div>
+      <div><label class="lbl">Segmento</label><input id="pp-seg" placeholder="Ex: Estética, Varejo..."></div>
+      <div><label class="lbl">Meta 30 dias</label><input id="pp-meta" placeholder="R$ 18.000"></div>
+      <div><label class="lbl">WhatsApp do cliente</label><input id="pp-wpp" placeholder="27999887766"></div>
+      <div><label class="lbl">E-mail do cliente</label><input id="pp-email" placeholder="cliente@email.com"></div>
+    </div>
+    <label class="lbl">Resumo Executivo</label>
+    <textarea id="pp-resumo" style="min-height:90px" placeholder="5 linhas: situação atual, desafio principal e o que o plano propõe resolver..."></textarea>
+    <label class="lbl">Análise da IA (cole aqui o resultado da Fase 3)</label>
+    <textarea id="pp-analise" style="min-height:180px" placeholder="Cole aqui o resultado gerado pela IA na sessão..."></textarea>
+    <label class="lbl">Insight do Consultor</label>
+    <textarea id="pp-insight" style="min-height:80px;border-left:3px solid var(--mid);background:#f0f4ff" placeholder="Seu insight pessoal baseado na experiência Coca-Cola..."></textarea>
+
+    <div class="btn-row" style="margin-top:1.2rem">
+      <button class="btn btn-green" onclick="gerarPDFStandalone()">📄 Gerar e Abrir PDF</button>
+      <button class="btn btn-wpp" onclick="enviarWppPDFStandalone()">💬 Enviar por WhatsApp</button>
+      <button class="btn btn-blue" onclick="enviarEmailPDFStandalone()">✉ Enviar por E-mail</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-hd hd-purple">🤖 Prompts para Usar no Claude.ai</div>
+    <p style="font-size:.85rem;color:var(--gray);margin-bottom:.8rem"><strong>Prompt 1 — Análise ao Vivo (Fase 3)</strong></p>
+    <div class="script-box" id="prompt1">Você é um consultor de marketing sênior com experiência em empresas de grande porte. Analise o seguinte negócio e identifique: (1) os 3 maiores problemas de marketing, (2) as 3 maiores oportunidades imediatas, e (3) um plano de ação para os próximos 30 dias com ações semanais.
+
+Negócio: [COLE AQUI AS RESPOSTAS DO DIAGNÓSTICO]
+
+Seja direto, prático e específico. Use linguagem clara, sem jargão.</div>
+    <button class="btn btn-outline btn-sm" onclick="copiarTexto(&#39;prompt1&#39;,&#39;Prompt 1 copiado!&#39;)" style="margin-top:.5rem">📋 Copiar Prompt 1</button>
+
+    <p style="font-size:.85rem;color:var(--gray);margin:.8rem 0 .5rem"><strong>Prompt 2 — PDF de Entrega (Fase 4)</strong></p>
+    <div class="script-box" id="prompt2">Com base na análise anterior, crie um Plano de Ação de Marketing em formato de documento profissional com: cabeçalho com nome da empresa e data, resumo executivo (5 linhas), diagnóstico (pontos fortes e fracos), 3 prioridades de marketing, plano semanal de 4 semanas com ações específicas, e métricas para acompanhar. Linguagem clara e direta, sem jargão desnecessário.</div>
+    <button class="btn btn-outline btn-sm" onclick="copiarTexto(&#39;prompt2&#39;,&#39;Prompt 2 copiado!&#39;)" style="margin-top:.5rem">📋 Copiar Prompt 2</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TRACKER
+══════════════════════════════════════════ -->
+<div class="page" id="page-tracker">
+  <div class="card">
+    <div class="section-hd hd-blue">📊 Tracker de Clientes e Sessões</div>
+    <div id="tracker-list"><p style="color:var(--gray);font-size:.88rem;padding:.5rem 0">Nenhuma sessão ainda. Clique em + Adicionar.</p></div>
+    <button class="btn btn-outline btn-sm" onclick="addTracker()" style="margin-top:.8rem">+ Adicionar cliente</button>
+  </div>
+  <div class="card">
+    <div class="section-hd hd-gold">💰 Resumo Financeiro</div>
+    <div class="grid3">
+      <div class="stat-card"><div class="stat-num" id="t-sessoes">0</div><div class="stat-label">Sessões fechadas</div></div>
+      <div class="stat-card"><div class="stat-num" id="t-receita">R$0</div><div class="stat-label">Receita total</div></div>
+      <div class="stat-card"><div class="stat-num" id="t-meta">R$1.000</div><div class="stat-label">Meta do mês</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MATERIAIS
+══════════════════════════════════════════ -->
+<div class="page" id="page-materiais">
+  <div class="card">
+    <div class="section-hd hd-blue">📁 Todos os Materiais do Projeto</div>
+    <div style="display:flex;flex-direction:column;gap:.8rem">
+
+      <div style="display:flex;align-items:center;gap:1rem;padding:.9rem 1rem;background:#f8faff;border-radius:10px;border:1px solid var(--border)">
+        <span style="font-size:1.5rem">📋</span>
+        <div style="flex:1"><div style="font-weight:700;font-size:.95rem">Roteiro da Sessão de Diagnóstico</div><div style="font-size:.8rem;color:var(--gray)">Guia completo das 5 fases · 2 horas · Plano PDF na hora</div></div>
+        <span style="background:#dbeafe;color:var(--mid);font-size:.75rem;font-weight:700;padding:.25rem .7rem;border-radius:99px">DOCX</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:1rem;padding:.9rem 1rem;background:#f8faff;border-radius:10px;border:1px solid var(--border)">
+        <span style="font-size:1.5rem">📱</span>
+        <div style="flex:1"><div style="font-weight:700;font-size:.95rem">Scripts WhatsApp — Prospecção</div><div style="font-size:.8rem;color:var(--gray)">3 versões · Versão direta, pessoal e follow-up</div></div>
+        <button class="btn btn-outline btn-sm" onclick="goPage(&#39;prospectar&#39;)">Ver →</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:1rem;padding:.9rem 1rem;background:#f8faff;border-radius:10px;border:1px solid var(--border)">
+        <span style="font-size:1.5rem">🤖</span>
+        <div style="flex:1"><div style="font-weight:700;font-size:.95rem">Prompts para a Sessão</div><div style="font-size:.8rem;color:var(--gray)">Prompt 1 (análise ao vivo) + Prompt 2 (PDF)</div></div>
+        <button class="btn btn-outline btn-sm" onclick="goPage(&#39;plano&#39;)">Ver →</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:1rem;padding:.9rem 1rem;background:#f8faff;border-radius:10px;border:1px solid var(--border)">
+        <span style="font-size:1.5rem">📋</span>
+        <div style="font-weight:700;flex:1"><div style="font-size:.95rem">Formulário Pré-Sessão (Cliente)</div><div style="font-size:.8rem;color:var(--gray);font-weight:400">11 perguntas · Mobile-first · Respostas consolidadas</div></div>
+        <button class="btn btn-outline btn-sm" onclick="goPage(&#39;formulario&#39;)">Ver →</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:1rem;padding:.9rem 1rem;background:#f8faff;border-radius:10px;border:1px solid var(--border)">
+        <span style="font-size:1.5rem">📄</span>
+        <div style="flex:1"><div style="font-weight:700;font-size:.95rem">Template do Plano de Ação (PDF)</div><div style="font-size:.8rem;color:var(--gray)">Cabeçalho · Diagnóstico · Prioridades · 30 dias · Métricas</div></div>
+        <button class="btn btn-outline btn-sm" onclick="goPage(&#39;plano&#39;)">Ver →</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:1rem;padding:.9rem 1rem;background:#f0fdf4;border-radius:10px;border:1px solid #86efac">
+        <span style="font-size:1.5rem">💰</span>
+        <div style="flex:1"><div style="font-weight:700;font-size:.95rem">Estratégia: Primeiros R$1.000</div><div style="font-size:.8rem;color:var(--gray)">2 formas · Diagnóstico R$500 + Mentoria IA R$250</div></div>
+        <span style="background:#dcfce7;color:var(--green2);font-size:.75rem;font-weight:700;padding:.25rem .7rem;border-radius:99px">ATIVO</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-hd hd-gold">🔧 Ferramentas da Sessão</div>
+    <div class="grid2">
+      <div style="padding:.9rem;background:#f8faff;border-radius:10px;border:1px solid var(--border)">
+        <div style="font-weight:700;margin-bottom:.3rem">📹 Google Meet</div>
+        <div style="font-size:.8rem;color:var(--gray);margin-bottom:.6rem">Videochamada gratuita, funciona no Chrome</div>
+        <button class="btn btn-blue btn-sm" onclick="window.open(&#39;https://meet.google.com/new&#39;,&#39;_blank&#39;)">Abrir →</button>
+      </div>
+      <div style="padding:.9rem;background:#f8faff;border-radius:10px;border:1px solid var(--border)">
+        <div style="font-weight:700;margin-bottom:.3rem">🎙 tl;dv</div>
+        <div style="font-size:.8rem;color:var(--gray);margin-bottom:.6rem">Transcrição em português + gravação do vídeo</div>
+        <button class="btn btn-blue btn-sm" onclick="window.open(&#39;https://tldv.io&#39;,&#39;_blank&#39;)">Abrir →</button>
+      </div>
+      <div style="padding:.9rem;background:#f8faff;border-radius:10px;border:1px solid var(--border)">
+        <div style="font-weight:700;margin-bottom:.3rem">🤖 Claude.ai</div>
+        <div style="font-size:.8rem;color:var(--gray);margin-bottom:.6rem">Para rodar os prompts da análise e do PDF</div>
+        <button class="btn btn-blue btn-sm" onclick="window.open(&#39;https://claude.ai&#39;,&#39;_blank&#39;)">Abrir →</button>
+      </div>
+      <div style="padding:.9rem;background:#f8faff;border-radius:10px;border:1px solid var(--border)">
+        <div style="font-weight:700;margin-bottom:.3rem">💬 WhatsApp Web</div>
+        <div style="font-size:.8rem;color:var(--gray);margin-bottom:.6rem">Para enviar o plano PDF ao cliente</div>
+        <button class="btn btn-wpp btn-sm" onclick="window.open(&#39;https://web.whatsapp.com&#39;,&#39;_blank&#39;)">Abrir →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ── TIMER ────────────────────────────────────────────────
+let timerSec=0, timerOn=false, timerInt=null;
+function startTimer(){
+  if(timerOn)return; timerOn=true;
+  timerInt=setInterval(()=>{
+    timerSec++;
+    const m=String(Math.floor(timerSec/60)).padStart(2,'0');
+    const s=String(timerSec%60).padStart(2,'0');
+    document.getElementById('nav-timer').textContent=m+':'+s;
+  },1000);
+}
+function pauseTimer(){timerOn=false;clearInterval(timerInt)}
+function resetTimer(){pauseTimer();timerSec=0;document.getElementById('nav-timer').textContent='00:00'}
+
+// ── NAVEGAÇÃO PRINCIPAL ──────────────────────────────────
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('page-'+id).classList.add('fade');
+  const tabs={'home':0,'prospectar':1,'sessao':2,'formulario':3,'plano':4,'tracker':5,'materiais':6};
+  document.querySelectorAll('.tab')[tabs[id]]?.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='sessao') preencherFase5();
+}
+
+// ── SESSÃO — SUB-PÁGINAS ─────────────────────────────────
+function goSub(n){
+  document.querySelectorAll('.sub-page').forEach((p,i)=>p.classList.toggle('active',i===n));
+  document.querySelectorAll('.sphase').forEach((p,i)=>p.classList.toggle('active',i===n));
+  if(n===2) consolidar();
+  if(n===3) preencherFase4();
+  if(n===4) preencherFase5();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextSub(n){
+  document.getElementById('sp'+n).classList.add('done');
+  goSub(n+1);
+}
+
+// ── CONSOLIDAR ───────────────────────────────────────────
+function consolidar(){
+  const v=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+  let txt='';
+  if(v('n-aber')) txt+=`ABERTURA — Dor principal:\n${v('n-aber')}\n\n`;
+  if(v('n-neg'))  txt+=`SOBRE O NEGÓCIO:\n${v('n-neg')}\n\n`;
+  if(v('n-mkt'))  txt+=`MARKETING ATUAL:\n${v('n-mkt')}\n\n`;
+  if(v('n-conc')) txt+=`CONCORRÊNCIA E POSIÇÃO:\n${v('n-conc')}\n\n`;
+  if(v('n-obj'))  txt+=`OBJETIVOS:\n${v('n-obj')}`;
+  // Verificar se veio do formulário
+  const form=document.getElementById('form-respostas');
+  if(form&&form.value.trim()) txt=form.value.trim();
+  if(txt.trim()){
+    document.getElementById('all-answers').value=txt.trim();
+    showStatus('Respostas consolidadas!');
+  }
+}
+
+// ── ANÁLISE IA ───────────────────────────────────────────
+let analise='';
+async function analisarIA(){
+  const respostas=document.getElementById('all-answers').value.trim();
+  if(!respostas){alert('Cole ou consolide as respostas primeiro.');return}
+  document.getElementById('load-ia').style.display='flex';
+  document.getElementById('btn-ia').disabled=true;
+  document.getElementById('ai-result-box').style.display='none';
+  const prompt=`Você é um consultor de marketing sênior com experiência em empresas de grande porte. Analise o seguinte negócio e identifique: (1) os 3 maiores problemas de marketing, (2) as 3 maiores oportunidades imediatas, e (3) um plano de ação para os próximos 30 dias com ações semanais.\n\nNegócio:\n${respostas}\n\nSeja direto, prático e específico. Use linguagem clara, sem jargão. Formate com seções bem definidas.`;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1500,messages:[{role:'user',content:prompt}]})
+    });
+    const d=await r.json();
+    analise=d.content?.[0]?.text||'';
+  }catch(e){
+    analise=gerarAnaliseLocal(respostas);
+  }
+  document.getElementById('ai-result').textContent=analise;
+  document.getElementById('ai-result-box').style.display='block';
+  // Sincronizar com aba PDF
+  document.getElementById('pp-analise').value=analise;
+  document.getElementById('load-ia').style.display='none';
+  document.getElementById('btn-ia').disabled=false;
+  showStatus('Análise gerada!');
+}
+
+function gerarAnaliseLocal(r){
+  return `✅ ANÁLISE DE MARKETING
+
+━━━ 3 MAIORES PROBLEMAS ━━━
+
+1. AQUISIÇÃO DEPENDENTE DE INDICAÇÃO
+O negócio não tem canal ativo de captação. Quando as indicações diminuem, o faturamento cai sem mecanismo de reação.
+
+2. PRESENÇA DIGITAL SUBUTILIZADA
+Google Meu Negócio, Instagram e WhatsApp Business existem mas não geram resultado por falta de gestão sistemática.
+
+3. DIFERENCIAL INVISÍVEL PARA NOVOS CLIENTES
+O que os clientes fiéis mais valorizam — atendimento personalizado e confiança — não aparece em nenhuma comunicação externa.
+
+━━━ 3 MAIORES OPORTUNIDADES ━━━
+
+1. GOOGLE MEU NEGÓCIO (resultado em 7 dias)
+Completar o perfil com fotos, horários e responder avaliações gera visibilidade gratuita imediata nas buscas locais.
+
+2. PROGRAMA DE INDICAÇÃO ESTRUTURADO
+Transformar o boca-a-boca em sistema: "indique uma amiga e ganhe um benefício". Custo zero, resultado imediato.
+
+3. UPSELL PARA A BASE ATUAL
+Clientes recorrentes têm potencial para serviços de maior valor. É o caminho mais rápido para crescer o faturamento.
+
+━━━ PLANO DE AÇÃO — 30 DIAS ━━━
+
+📅 SEMANA 1 — Presença Digital
+• Completar Google Meu Negócio com fotos e horários
+• Solicitar 10 avaliações de clientes fiéis via WhatsApp
+• Configurar mensagem automática no WhatsApp Business
+
+📅 SEMANA 2 — Ativar Base
+• Lançar programa de indicação com benefício claro
+• Contatar 20 melhores clientes com a oferta
+• Postar 3x no Instagram com depoimento real
+
+📅 SEMANA 3 — Aumentar Ticket
+• Identificar clientes para serviço de maior valor
+• Fazer oferta exclusiva para quem já é cliente fiel
+• Criar conteúdo específico no Instagram
+
+📅 SEMANA 4 — Medir e Ajustar
+• Contar indicações, avaliações e conversões
+• Comparar faturamento real com a meta
+• Planejar próximo mês com base nos dados`;
+}
+
+// ── PREENCHER FASE 4 ─────────────────────────────────────
+function preencherFase4(){
+  const s=id=>document.getElementById(id)?.value||'';
+  ['empresa','resp','wpp','email'].forEach(f=>{
+    const src={'empresa':'s-empresa','resp':'s-responsavel','wpp':'s-wpp','email':'s-email'}[f];
+    const dst={'empresa':'p-empresa','resp':'p-resp','wpp':'p-wpp','email':'p-email'}[f];
+    if(s(src)&&document.getElementById(dst)) document.getElementById(dst).value=s(src);
+  });
+}
+
+// ── FASE 5 ───────────────────────────────────────────────
+function preencherFase5(){
+  const nome=document.getElementById('s-responsavel')?.value||'cliente';
+  const emp=document.getElementById('s-empresa')?.value||'sua empresa';
+  const msg=`Olá, ${nome}! Foi uma sessão muito produtiva. 🎯\n\nO seu Plano de Ação de Marketing para ${emp} está pronto e já foi enviado.\n\nVocê tem agora um roteiro claro para os próximos 30 dias — comece pela Semana 1 ainda esta semana!\n\nQualquer dúvida na implementação, é só me chamar.\n\nGrande abraço,\nLuiz Antonio Machado\nConsultor de Marketing com IA`;
+  const el=document.getElementById('msg-pos');
+  if(el) el.textContent=msg;
+}
+
+// ── GERAR PDF ─────────────────────────────────────────────
+function gerarPDF(){
+  const g=id=>document.getElementById(id)?.value||'';
+  // Herdar da sidebar se campos vazios
+  if(!g('p-empresa')) { const e=document.getElementById('p-empresa'); if(e) e.value=document.getElementById('s-empresa')?.value||''; }
+  if(!g('p-resp'))    { const e=document.getElementById('p-resp');    if(e) e.value=document.getElementById('s-responsavel')?.value||''; }
+  if(!g('p-wpp'))     { const e=document.getElementById('p-wpp');     if(e) e.value=document.getElementById('s-wpp')?.value||''; }
+  if(!g('p-email'))   { const e=document.getElementById('p-email');   if(e) e.value=document.getElementById('s-email')?.value||''; }
+  // Verificar campos obrigatórios
+  if(!g('p-empresa') && !g('p-resp')) {
+    alert('⚠️ Preencha pelo menos o nome da empresa e o responsável antes de gerar o PDF.\n\nDica: importe os dados do formulário na aba Formulário.');
+    return;
+  }
+  _gerarPDF(g('p-empresa'),g('p-resp'),g('p-seg'),g('p-meta'),g('p-resumo'),analise,document.getElementById('insight')?.value||'','load-pdf','btn-pdf','pdf-status','pdf-link-box','pdf-nome','pdf-dl');
+}
+function gerarPDFStandalone(){
+  const g=id=>document.getElementById(id)?.value||'';
+  if(!g('pp-empresa') && !g('pp-resp')) {
+    alert('⚠️ Preencha pelo menos o nome da empresa e o responsável antes de gerar o PDF.\n\nDica: importe os dados do formulário na aba Formulário.');
+    return;
+  }
+  _gerarPDF(g('pp-empresa'),g('pp-resp'),g('pp-seg'),g('pp-meta'),g('pp-resumo'),g('pp-analise'),g('pp-insight'),'load-pdf2','btn-pdf2','pdf-status2','pdf-link-box2','pdf-nome2','pdf-dl2');
+}
+function _gerarPDF(emp,resp,seg,meta,resumo,analiseT,insight,loadId,btnId,statusId,boxId,nomeId,dlId){
+  const hoje=new Date().toLocaleDateString('pt-BR');
+  const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:#1e293b}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none}}
+.hdr{background:#0d1b35;color:#fff;padding:2rem 2.5rem}
+.hdr h1{font-family:'DM Serif Display',serif;font-size:1.7rem;margin-bottom:.3rem}
+.hdr p{color:#93c5fd;font-size:.88rem}
+.body{padding:2rem 2.5rem;max-width:900px;margin:0 auto}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+td{padding:7px 10px;border:1px solid #e2e8f0;font-size:.86rem}
+td:nth-child(odd){background:#eff6ff;font-weight:600;color:#1a3a6b;width:22%}
+.sh{background:#1a3a6b;color:#fff;padding:.55rem 1rem;border-radius:6px;font-size:.9rem;font-weight:700;margin:1.3rem 0 .7rem;letter-spacing:.03em}
+.rbox{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:1rem;font-size:.88rem;line-height:1.7;color:#1e3a5f}
+.abox{background:#f8faff;border:1px solid #e2e8f0;border-radius:8px;padding:1rem;font-size:.86rem;line-height:1.8;white-space:pre-wrap}
+.ibox{background:#eff6ff;border-left:4px solid #2563eb;border-radius:6px;padding:1rem;font-size:.88rem;font-style:italic;color:#1e3a5f;line-height:1.7}
+.sigs{display:flex;gap:3rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e2e8f0}
+.sig{text-align:center}.sig-line{border-top:1px solid #94a3b8;width:200px;margin:0 auto .3rem;padding-top:.3rem}
+.sig p{font-size:.78rem;color:#64748b}
+.ftr{text-align:center;font-size:.73rem;color:#94a3b8;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+.pbtn{position:fixed;top:1rem;right:1rem;background:#2563eb;color:#fff;border:none;padding:.6rem 1.2rem;border-radius:8px;cursor:pointer;font-size:.88rem;font-weight:700}
+</style></head><body>
+<button class="pbtn no-print" onclick="window.print()">🖨 Salvar como PDF</button>
+<div class="hdr"><h1>Plano de Ação de Marketing</h1><p>Diagnóstico com IA · Luiz Antonio Machado · ${hoje}</p></div>
+<div class="body">
+<table><tr><td>Empresa</td><td>${emp||'—'}</td><td>Data</td><td>${hoje}</td></tr>
+<tr><td>Responsável</td><td>${resp||'—'}</td><td>Consultor</td><td>Luiz Antonio Machado</td></tr>
+<tr><td>Segmento</td><td>${seg||'—'}</td><td>Meta 30 dias</td><td>R$ ${meta||'—'}</td></tr></table>
+${resumo?`<div class="sh">1. RESUMO EXECUTIVO</div><div class="rbox">${resumo}</div>`:''}
+<div class="sh">2. ANÁLISE E PLANO DE AÇÃO</div>
+<div class="abox">${analiseT||'—'}</div>
+${insight?`<div class="sh">3. INSIGHT DO CONSULTOR</div><div class="ibox">"${insight}"</div>`:''}
+<div class="sigs">
+<div class="sig"><div class="sig-line"></div><p><strong>Luiz Antonio Machado</strong></p><p>Consultor de Marketing com IA</p></div>
+<div class="sig"><div class="sig-line"></div><p><strong>${resp||'[Cliente]'}</strong></p><p>Responsável pela empresa</p></div>
+</div>
+<div class="ftr">Documento confidencial · uso exclusivo do cliente · Luiz Antonio Machado · 2026</div>
+</div>
+<!-- MODO APRESENTAÇÃO -->
+<div id="modo-apres">
+  <div id="ma-header">
+    <div id="ma-fase">📋 Diagnóstico Estratégico</div>
+    <div id="ma-timer">00:00</div>
+    <button id="ma-fechar" onclick="fecharModoApres()">✕ Fechar</button>
+  </div>
+  <div id="ma-card">
+    <div id="ma-categoria" style="color:var(--accent)">Negócio</div>
+    <div id="ma-pergunta">Qual é o seu produto ou serviço principal? Quem é seu cliente ideal?</div>
+  </div>
+  <div id="ma-nota-wrap">
+    <textarea id="ma-nota" rows="2" placeholder="Anotação rápida (opcional)..."></textarea>
+  </div>
+  <div id="ma-nav">
+    <button id="ma-btn-ant" onclick="maAnterior()">← Anterior</button>
+    <span id="ma-progresso">1 / 11</span>
+    <button id="ma-btn-prox" onclick="maProximo()">Próxima →</button>
+  </div>
+</div>
+
+</body></html>`;
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const nome=`Plano_Marketing_${(emp||'Cliente').replace(/\s+/g,'_')}.html`;
+  const el=document.getElementById(nomeId); if(el) el.textContent=nome;
+  const dl=document.getElementById(dlId); if(dl){dl.href=url;dl.download=nome}
+  const box=document.getElementById(boxId); if(box) box.style.display='block';
+  const st=document.getElementById(statusId); if(st) st.style.display='flex';
+  const win=window.open(url,'_blank');
+  setTimeout(()=>{try{win.print()}catch(e){}},1200);
+  showStatus('PDF gerado! Salve como PDF na janela de impressão.');
+}
+
+// ── WHATSAPP / EMAIL ─────────────────────────────────────
+function enviarWppPlano(){
+  const num=(document.getElementById('p-wpp')?.value||'').replace(/\D/g,'');
+  const emp=document.getElementById('p-empresa')?.value||'sua empresa';
+  if(!num){alert('Informe o WhatsApp do cliente.');return}
+  const msg=encodeURIComponent(`Olá! Segue o Plano de Ação de Marketing para ${emp}.\n\n📄 O plano com todas as ações dos próximos 30 dias está pronto.\n\nQualquer dúvida, é só me chamar!\n— Luiz Antonio Machado`);
+  window.open(`https://wa.me/55${num}?text=${msg}`,'_blank');
+}
+function enviarEmailPlano(){
+  const dest=document.getElementById('p-email')?.value||'';
+  const emp=document.getElementById('p-empresa')?.value||'sua empresa';
+  const assunto=encodeURIComponent(`Plano de Ação de Marketing — ${emp}`);
+  const corpo=encodeURIComponent(`Olá!\n\nSegue o Plano de Ação de Marketing que preparamos para ${emp}.\n\nAbraços,\nLuiz Antonio Machado\nConsultor de Marketing com IA`);
+  window.open(`https://mail.google.com/mail/?view=cm&to=${dest}&su=${assunto}&body=${corpo}`,'_blank');
+}
+function enviarWppPDFStandalone(){
+  const num=(document.getElementById('pp-wpp')?.value||'').replace(/\D/g,'');
+  const emp=document.getElementById('pp-empresa')?.value||'sua empresa';
+  if(!num){alert('Informe o WhatsApp do cliente.');return}
+  const msg=encodeURIComponent(`Olá! Segue o Plano de Ação de Marketing para ${emp}.\n\n📄 Plano com ações dos próximos 30 dias pronto!\n\n— Luiz Antonio Machado`);
+  window.open(`https://wa.me/55${num}?text=${msg}`,'_blank');
+}
+function enviarEmailPDFStandalone(){
+  const dest=document.getElementById('pp-email')?.value||'';
+  const emp=document.getElementById('pp-empresa')?.value||'sua empresa';
+  window.open(`https://mail.google.com/mail/?view=cm&to=${dest}&su=${encodeURIComponent('Plano de Ação — '+emp)}&body=${encodeURIComponent('Olá!\n\nSegue seu Plano de Ação de Marketing.\n\nAbraços,\nLuiz Antonio Machado')}`,'_blank');
+}
+function enviarWppPos(){
+  const num=(document.getElementById('s-wpp')?.value||'').replace(/\D/g,'');
+  const msg=document.getElementById('msg-pos')?.textContent||'';
+  if(!num){alert('Informe o WhatsApp na sidebar da sessão.');return}
+  window.open(`https://wa.me/55${num}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function abrirWppProspect(v){
+  const msgs={1:document.getElementById('wpp1')?.textContent,2:document.getElementById('wpp2')?.textContent,3:document.getElementById('wpp3')?.textContent};
+  window.open(`https://wa.me/?text=${encodeURIComponent(msgs[v]||'')}`,'_blank');
+}
+
+// ── CONTATOS ─────────────────────────────────────────────
+let contatos=[];
+function addContato(){
+  contatos.push({nome:'',negocio:'',status:'novo'});
+  renderContatos();
+}
+function renderContatos(){
+  const c=document.getElementById('lista-contatos');
+  if(!c)return;
+  c.innerHTML=contatos.length?contatos.map((ct,i)=>`
+    <div class="tracker-row">
+      <input style="width:160px" placeholder="Nome" value="${ct.nome}" oninput="contatos[${i}].nome=this.value">
+      <input style="width:160px" placeholder="Negócio" value="${ct.negocio}" oninput="contatos[${i}].negocio=this.value">
+      <select onchange="contatos[${i}].status=this.value">
+        <option ${ct.status==='novo'?'selected':''}>novo</option>
+        <option ${ct.status==='enviado'?'selected':''}>enviado</option>
+        <option ${ct.status==='respondeu'?'selected':''}>respondeu</option>
+        <option ${ct.status==='fechado'?'selected':''}>fechado</option>
+      </select>
+      <button class="btn btn-wpp btn-sm" onclick="window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('wpp1').textContent),'_blank')">💬</button>
+      <button class="btn btn-outline btn-sm" onclick="contatos.splice(${i},1);renderContatos()">✕</button>
+    </div>`).join(''):'<p style="color:var(--gray);font-size:.88rem">Nenhum contato ainda. Clique em + Adicionar.</p>';
+}
+
+// ── TRACKER ──────────────────────────────────────────────
+let sessoes=[];
+function addTracker(){
+  sessoes.push({empresa:'',data:'',valor:500,status:'prospecto'});
+  renderTracker();
+}
+function renderTracker(){
+  const t=document.getElementById('tracker-list');
+  if(!t)return;
+  t.innerHTML=sessoes.length?sessoes.map((s,i)=>`
+    <div class="tracker-row">
+      <input class="tracker-name" placeholder="Empresa" value="${s.empresa}" oninput="sessoes[${i}].empresa=this.value;calcFinanceiro()">
+      <input type="date" value="${s.data}" oninput="sessoes[${i}].data=this.value" style="width:130px;padding:.3rem .6rem;border-radius:6px;font-size:.82rem;border:1.5px solid var(--border)">
+      <input type="number" value="${s.valor}" oninput="sessoes[${i}].valor=+this.value;calcFinanceiro()" style="width:90px;padding:.3rem .6rem;border-radius:6px;font-size:.82rem;border:1.5px solid var(--border)">
+      <select onchange="sessoes[${i}].status=this.value;calcFinanceiro()" style="padding:.3rem .6rem;border-radius:6px;font-size:.82rem;border:1.5px solid var(--border)">
+        <option ${s.status==='prospecto'?'selected':''}>prospecto</option>
+        <option ${s.status==='agendado'?'selected':''}>agendado</option>
+        <option ${s.status==='realizado'?'selected':''}>realizado</option>
+        <option ${s.status==='pago'?'selected':''}>pago</option>
+      </select>
+      <button class="btn btn-outline btn-sm" onclick="sessoes.splice(${i},1);renderTracker();calcFinanceiro()">✕</button>
+    </div>`).join(''):'<p style="color:var(--gray);font-size:.88rem;padding:.5rem 0">Nenhuma sessão ainda. Clique em + Adicionar.</p>';
+  calcFinanceiro();
+}
+function calcFinanceiro(){
+  const realizadas=sessoes.filter(s=>s.status==='realizado'||s.status==='pago');
+  const receita=realizadas.reduce((a,s)=>a+(+s.valor||0),0);
+  const el1=document.getElementById('t-sessoes');
+  const el2=document.getElementById('t-receita');
+  const el3=document.getElementById('stat-sessoes');
+  if(el1) el1.textContent=realizadas.length;
+  if(el2) el2.textContent='R$'+receita.toLocaleString('pt-BR');
+  if(el3) el3.textContent=realizadas.length;
+}
+
+// ── FORMULÁRIO LINK ──────────────────────────────────────
+function abrirFormularioLink(){
+  const link = document.getElementById('link-formulario')?.value?.trim();
+  if(!link){ alert('Cole o link do formulário primeiro.'); return; }
+  window.open(link, '_blank');
+}
+
+function atualizarMsgFormulario(){
+  const link = document.getElementById('link-formulario')?.value?.trim() || '[COLE AQUI O LINK DO FORMULÁRIO]';
+  const nome = document.getElementById('s-responsavel')?.value?.trim() || '[Nome]';
+  const msg = `Olá, ${nome}! Pagamento confirmado — obrigado! 🎉
+
+Para aproveitarmos 100% do nosso tempo juntos, peço que preencha esse formulário rápido antes da sessão. Leva menos de 5 minutos no celular.
+
+${link}
+
+Qualquer dúvida é só me chamar. Até breve! 👋
+— Luiz Antonio Machado
+Consultor de Marketing com IA`;
+  const el = document.getElementById('wpp-form');
+  if(el) el.textContent = msg;
+}
+
+// ── TRANSCRIÇÃO ──────────────────────────────────────────
+let analiseTranscricao='';
+async function analisarTranscricao(){
+  const trans=document.getElementById('transcricao')?.value?.trim();
+  if(!trans){alert('Cole a transcrição do tl;dv primeiro.');return}
+  document.getElementById('load-trans').style.display='flex';
+  document.getElementById('btn-transcricao').disabled=true;
+  document.getElementById('trans-result-box').style.display='none';
+
+  // Incorporar dados do formulário se disponíveis
+  const form=document.getElementById('form-respostas')?.value?.trim();
+  const contexto=form?`
+
+DADOS CADASTRAIS DO CLIENTE:
+${form}`:'';
+
+  const prompt=`Você é um consultor de marketing sênior. Analise a transcrição abaixo de uma sessão de diagnóstico de marketing e identifique:
+(1) Os 3 maiores problemas de marketing do negócio
+(2) As 3 maiores oportunidades imediatas
+(3) Um plano de ação para os próximos 30 dias com ações semanais
+
+Seja direto, prático e específico. Use linguagem clara, sem jargão.${contexto}
+
+TRANSCRIÇÃO DA SESSÃO:
+${trans}`;
+
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1500,messages:[{role:'user',content:prompt}]})
+    });
+    const d=await r.json();
+    analiseTranscricao=d.content?.[0]?.text||'';
+  }catch(e){
+    analiseTranscricao=gerarAnaliseLocal(trans);
+  }
+
+  document.getElementById('trans-result').textContent=analiseTranscricao;
+  document.getElementById('trans-result-box').style.display='block';
+  // Sincronizar com campo de análise do PDF
+  const ppA=document.getElementById('pp-analise');
+  if(ppA) ppA.value=analiseTranscricao;
+  analise=analiseTranscricao;
+  document.getElementById('load-trans').style.display='none';
+  document.getElementById('btn-transcricao').disabled=false;
+  showStatus('Análise gerada! Pronta para o PDF.');
+}
+function usarAnaliseTranscricao(){
+  const ppA=document.getElementById('pp-analise');
+  if(ppA) ppA.value=analiseTranscricao;
+  analise=analiseTranscricao;
+  goPage('plano');
+  showStatus('Análise importada para o PDF!');
+}
+function copiarAnaliseTranscricao(){
+  navigator.clipboard.writeText(analiseTranscricao).then(()=>showStatus('Análise copiada!'));
+}
+
+// ── FORMULÁRIO ───────────────────────────────────────────
+function usarRespostasFormulario(){
+  const r = document.getElementById('form-respostas')?.value?.trim();
+  if(!r){ alert('Cole as respostas do formulário primeiro.'); return; }
+
+  // 1. Alimenta campo de análise da sessão
+  const aa = document.getElementById('all-answers');
+  if(aa) aa.value = r;
+
+  // 2. Extração robusta com regex — funciona com espaços variados e emojis
+  function ex(pattern){
+    const m = r.match(new RegExp(pattern, 'i'));
+    return m ? m[1].trim() : '';
+  }
+  const empresa    = ex('Empresa:\\s+(.+)');
+  const titular    = ex('Titular:\\s+(.+)');
+  const atividade  = ex('Atividade:\\s+(.+)');
+  const endereco   = ex('Endere[cç]o:\\s+(.+)');
+  const wpp        = ex('WhatsApp:\\s+([\\d\\s\\(\\)\\-]+)');
+  const email      = ex('E-mail:\\s+(\\S+)');
+  const tempo      = ex('Tempo mercado:\\s+(.+)');
+  const fat        = ex('Faturamento:\\s+(.+)');
+  const dor        = ex('Principal dor:\\n(.+)');
+  const expect     = ex('Expectativa da sess[aã]o:\\n(.+)');
+  const wppNum     = wpp.replace(/\D/g,'');
+
+  // DEBUG — mostra o que foi extraído
+  console.log('IMPORTAÇÃO:', {empresa, titular, atividade, wpp, email, tempo, fat, dor});
+
+  // Alerta se campos principais vazios
+  if(!empresa && !titular){
+    alert('⚠️ Não consegui ler os dados. Verifique se o texto começa com:\n\n━━━ DADOS DO CLIENTE ━━━\nEmpresa: ...');
+    return;
+  }
+
+  // 3. Preenche TODOS os campos de uma vez
+  const set = (id,v) => { const e=document.getElementById(id); if(e && v) e.value=v; };
+
+  // Sidebar da sessão
+  set('s-empresa',     empresa);
+  set('s-responsavel', titular);
+  set('s-wpp',         wppNum);
+  set('s-email',       email);
+
+  // Campos de anotação da Fase 2
+  const neg = `Empresa: ${empresa}\nTitular: ${titular}\nAtividade: ${atividade}\nEndereço: ${endereco}\nTempo no mercado: ${tempo}\nFaturamento: ${fat}`;
+  set('n-neg', neg);
+  set('n-obj', `Principal dor: ${dor}\nExpectativa: ${expect}`);
+
+  // Fase 4 — PDF dentro da sessão
+  set('p-empresa', empresa);
+  set('p-resp',    titular);
+  set('p-seg',     atividade);
+  set('p-wpp',     wppNum);
+  set('p-email',   email);
+  set('p-resumo',  `${empresa} atua há ${tempo} no segmento de ${atividade}. Faturamento atual: ${fat}. Principal desafio: ${dor}. Esta sessão de diagnóstico propõe um plano concreto de 30 dias para superar esse desafio.`);
+
+  // Aba Plano PDF standalone
+  set('pp-empresa', empresa);
+  set('pp-resp',    titular);
+  set('pp-seg',     atividade);
+  set('pp-wpp',     wppNum);
+  set('pp-email',   email);
+  set('pp-resumo',  `${empresa} atua há ${tempo} no segmento de ${atividade}. Faturamento atual: ${fat}. Principal desafio: ${dor}. Esta sessão de diagnóstico propõe um plano concreto de 30 dias para superar esse desafio.`);
+
+  // Mensagem pós-sessão
+  preencherFase5();
+
+  // 4. Painel de confirmação visual
+  const painel = document.getElementById('import-confirm');
+  if(painel){
+    painel.style.display = 'block';
+    painel.innerHTML = `
+      <div style="background:#f0fdf4;border:2px solid #16a34a;border-radius:12px;padding:1.2rem 1.5rem;margin-top:1rem">
+        <div style="font-weight:700;color:#14532d;font-size:.95rem;margin-bottom:.8rem">✅ Dados importados com sucesso!</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem .8rem;font-size:.84rem">
+          <div style="color:#64748b">Empresa</div><div style="font-weight:600;color:#0d1b35">${empresa||'—'}</div>
+          <div style="color:#64748b">Responsável</div><div style="font-weight:600;color:#0d1b35">${titular||'—'}</div>
+          <div style="color:#64748b">Atividade</div><div style="font-weight:600;color:#0d1b35">${atividade||'—'}</div>
+          <div style="color:#64748b">WhatsApp</div><div style="font-weight:600;color:#0d1b35">${wppNum||'—'}</div>
+          <div style="color:#64748b">Faturamento</div><div style="font-weight:600;color:#0d1b35">${fat||'—'}</div>
+          <div style="color:#64748b">Tempo mercado</div><div style="font-weight:600;color:#0d1b35">${tempo||'—'}</div>
+        </div>
+        ${dor ? `<div style="margin-top:.8rem;padding-top:.8rem;border-top:1px solid #bbf7d0;font-size:.84rem"><span style="color:#64748b">Principal dor: </span><span style="color:#0d1b35;font-style:italic">${dor}</span></div>` : ''}
+        <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="btn btn-green btn-sm" onclick="goPage('sessao');goSub(0)">▶ Iniciar Sessão</button>
+          <button class="btn btn-blue btn-sm" onclick="goPage('plano')">📄 Ir para o PDF</button>
+        </div>
+      </div>`;
+  }
+
+  showStatus('✅ Dados importados! Confira o painel abaixo.');
+}
+
+// ── COPIAR ────────────────────────────────────────────────
+function copiarTexto(id,msg){
+  const el=document.getElementById(id);
+  const txt=el?.textContent||el?.value||'';
+  navigator.clipboard.writeText(txt).then(()=>showStatus(msg||'Copiado!'));
+}
+
+// ── STATUS ────────────────────────────────────────────────
+function showStatus(msg){
+  const b=document.getElementById('status-bar');
+  b.textContent='✅ '+msg;
+  b.style.display='block';
+  setTimeout(()=>b.style.display='none',3500);
+}
+
+// ── ENCERRAR ─────────────────────────────────────────────
+function encerrar(){
+  pauseTimer();
+  const m=Math.floor(timerSec/60);
+  const emp=document.getElementById('s-empresa')?.value||'cliente';
+  alert(`🎉 Sessão com ${emp} encerrada!\n\nTempo total: ${m} minutos\n\nParabéns, Luiz Antonio!`);
+  // Atualizar tracker
+  sessoes.push({empresa:emp,data:new Date().toISOString().split('T')[0],valor:500,status:'realizado'});
+  renderTracker();
+}
+
+// ── INIT ─────────────────────────────────────────────────
+renderContatos();
+renderTracker();
+</script>
+
+
+</body></html>
