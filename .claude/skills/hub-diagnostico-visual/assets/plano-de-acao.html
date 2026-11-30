@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Ação de Marketing · {{EMPRESA}}</title>
+<!-- Modelo do PDF do HUB Diagnóstico (mesmos estilos do gerador de PDF do HUB_Diagnostico_Marketing.html).
+     Troque cada {{CAMPO}}. Apague a seção inteira (título .sh + caixa) que não tiver conteúdo. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:#1e293b}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none}}
+.hdr{background:#0d1b35;color:#fff;padding:2rem 2.5rem}
+.hdr h1{font-family:'DM Serif Display',serif;font-size:1.7rem;margin-bottom:.3rem;font-weight:400}
+.hdr p{color:#93c5fd;font-size:.88rem}
+.body{padding:2rem 2.5rem;max-width:900px;margin:0 auto}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+td{padding:7px 10px;border:1px solid #e2e8f0;font-size:.86rem}
+td:nth-child(odd){background:#eff6ff;font-weight:600;color:#1a3a6b;width:22%}
+.sh{background:#1a3a6b;color:#fff;padding:.55rem 1rem;border-radius:6px;font-size:.9rem;font-weight:700;margin:1.3rem 0 .7rem;letter-spacing:.03em}
+.rbox{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:1rem;font-size:.88rem;line-height:1.7;color:#1e3a5f}
+.abox{background:#f8faff;border:1px solid #e2e8f0;border-radius:8px;padding:1rem;font-size:.86rem;line-height:1.8;white-space:pre-wrap}
+.ibox{background:#eff6ff;border-left:4px solid #2563eb;border-radius:6px;padding:1rem;font-size:.88rem;font-style:italic;color:#1e3a5f;line-height:1.7}
+.sigs{display:flex;gap:3rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e2e8f0}
+.sig{text-align:center}.sig-line{border-top:1px solid #94a3b8;width:200px;margin:0 auto .3rem;padding-top:.3rem}
+.sig p{font-size:.78rem;color:#64748b}
+.ftr{text-align:center;font-size:.73rem;color:#94a3b8;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+.pbtn{position:fixed;top:1rem;right:1rem;background:#2563eb;color:#fff;border:none;padding:.6rem 1.2rem;border-radius:8px;cursor:pointer;font-size:.88rem;font-weight:700}
+</style>
+</head>
+<body>
+<button class="pbtn no-print" onclick="window.print()">🖨 Salvar como PDF</button>
+<div class="hdr"><h1>Plano de Ação de Marketing</h1><p>Diagnóstico com IA · Luiz Antonio Machado · {{DATA}}</p></div>
+<div class="body">
+<table>
+<tr><td>Empresa</td><td>{{EMPRESA}}</td><td>Data</td><td>{{DATA}}</td></tr>
+<tr><td>Responsável</td><td>{{RESPONSAVEL}}</td><td>Consultor</td><td>Luiz Antonio Machado</td></tr>
+<tr><td>Segmento</td><td>{{SEGMENTO}}</td><td>Meta 30 dias</td><td>R$ {{META}}</td></tr>
+</table>
+<div class="sh">1. RESUMO EXECUTIVO</div>
+<div class="rbox">{{RESUMO}}</div>
+<div class="sh">2. ANÁLISE E PLANO DE AÇÃO</div>
+<div class="abox">{{ANALISE_E_PLANO}}</div>
+<div class="sh">3. INSIGHT DO CONSULTOR</div>
+<div class="ibox">"{{INSIGHT}}"</div>
+<div class="sigs">
+<div class="sig"><div class="sig-line"></div><p><strong>Luiz Antonio Machado</strong></p><p>Consultor de Marketing com IA</p></div>
+<div class="sig"><div class="sig-line"></div><p><strong>{{RESPONSAVEL}}</strong></p><p>Responsável pela empresa</p></div>
+</div>
+<div class="ftr">Documento confidencial · uso exclusivo do cliente · Luiz Antonio Machado · {{ANO}}</div>
+</div>
+</body>
+</html>
